@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Bridge skwd's images to Noctalia's palette and lockscreen, without rendering."""
+"""Bridge skwd's images to Noctalia's palette, locker and greeter, without rendering."""
 import hashlib
 import json
 import os
 from pathlib import Path
+import pwd
 import select
 import subprocess
 import socket
 import sys
+import tempfile
 import time
 import tomllib
 
 VIDEO = {".mp4", ".webm", ".mkv", ".mov", ".gif"}
+GREETER_BACKGROUND = Path("/var/lib/noctalia-wallpaper") / pwd.getpwuid(os.getuid()).pw_name / "background"
 
 
 def current():
@@ -73,6 +76,27 @@ def hook():
     apply(path, connector or None)
 
 
+def sync_greeter(path):
+    # Provisioned once by the administrator: user-writable, greeter-group-readable.
+    # Keep this outside the greeter's own state, which must stay non-user-writable.
+    if not GREETER_BACKGROUND.parent.is_dir():
+        return False
+    data = Path(path).read_bytes()
+    if GREETER_BACKGROUND.is_file() and GREETER_BACKGROUND.read_bytes() == data:
+        return False
+    with tempfile.NamedTemporaryFile(dir=GREETER_BACKGROUND.parent, prefix=".background-", delete=False) as staged:
+        temporary = Path(staged.name)
+        try:
+            staged.write(data)
+            staged.flush()
+            # The setgid directory supplies the greeter group; other users get no access.
+            os.fchmod(staged.fileno(), 0o640)
+            os.replace(temporary, GREETER_BACKGROUND)
+        finally:
+            temporary.unlink(missing_ok=True)
+    return True
+
+
 def sync():
     status = subprocess.run(["noctalia", "msg", "status"], capture_output=True,
                             text=True, check=True, timeout=3)
@@ -100,6 +124,7 @@ def sync():
         if tomllib.loads("wallpaper = " + saved.stdout)["wallpaper"] != lock_path:
             subprocess.run(["noctalia", "msg", "config-set", "lockscreen.wallpaper",
                             json.dumps(lock_path, ensure_ascii=False)], check=True, timeout=5)
+        sync_greeter(lock_path)
     return True
 
 

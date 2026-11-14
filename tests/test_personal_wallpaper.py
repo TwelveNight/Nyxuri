@@ -10,6 +10,14 @@ from tests.utils import TempEnv
 
 
 class TestPersonalWallpaper(unittest.TestCase):
+    def setUp(self):
+        ctx = TempEnv().__enter__()
+        self.addCleanup(ctx.__exit__, None, None, None)
+        # The import-time system path ignores HOME; keep the greeter unconfigured.
+        greeter = patch.object(wallpaper, "GREETER_BACKGROUND", ctx.home / "unconfigured-greeter/background")
+        greeter.start()
+        self.addCleanup(greeter.stop)
+
     def test_sync_defers_all_wallpaper_writes_while_locked(self):
         with TempEnv(), patch.object(wallpaper.subprocess, "run", return_value=Mock(returncode=0, stdout='{"locked": true}')) as run, patch.object(wallpaper, "current") as current:
             self.assertFalse(wallpaper.sync())

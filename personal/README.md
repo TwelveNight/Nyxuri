@@ -117,7 +117,7 @@ cd ~/Template/github/niri-dots/Nyxuri
 Super+Ctrl+W 打开 skwd-wall 前端；Ctrl+Alt+T 打开 Nyxuri 自定义选择器，
 后者直接请求 skwd-wall 切换并取消本次过渡。skwd 前端沿用自身过渡设置。
 Noctalia 的取色、锁屏预览和私有 Kitty/Niri 模板由单向状态监听同步，不阻塞切换请求。
-Noctalia 桌面绘制、壁纸 hook 和 mpvpaper 插件关闭，Greeter 自动同步仍关闭。
+Noctalia 桌面绘制、壁纸 hook 和 mpvpaper 插件关闭。原生 Greeter 配色同步的默认开关与 GUI 选择保持独立；登录背景由现有 skwd 桥接自动更新，见下节。
 bar 的壁纸按钮直接打开 skwd-wall 选择器；已有 bar 布局可在设置中添加 wallpaper 组件。
 控制中心的壁纸预览卡片和快捷按钮仍打开 Noctalia 选择器，选图会交给 skwd 渲染。
 同步回来的预览事件不再触发切图，视频也不会被缩略图覆盖。
@@ -148,6 +148,16 @@ Shell 单元验证 `org.kde.StatusNotifierWatcher` 的拥有者是本次 Noctali
 个人 XDG 应用的排序 drop-in 等待此单元，不会主动拉起它。
 该 helper 来源于 iNiR 的个人适配，与现有 Hyprland watcher 共用
 `$XDG_RUNTIME_DIR/inir` 的归属记录；旧 watcher 不会停止新会话。
+
+## 与 Umbriel 共用 Greeter 背景
+
+`personal/wallpaper.py` 随现有安装器复制到本 profile，Umbriel 的独立桥接由 `desktop-umbriel` 维护；不从任一桌面调用另一套脚本或读取另一套 GUI 状态。两边将第一个有效输出的静态图片／视频帧／Wallpaper Engine 预览原子发布到 `/var/lib/noctalia-wallpaper/<登录用户名>/background`，登录界面显示最近使用桌面的背景。该文件是内容识别的无扩展名栅格图片；不播放动态效果，清晰度取决于预览源。
+
+一次管理员部署为 `/var/lib/noctalia-wallpaper` 创建 root:root 0755 父目录，用户名子目录为该用户:greeter 2750；背景为该用户:greeter 0640。Greeter 的管理员配置 `[appearance.wallpaper]` 指向此文件，`fill_mode="crop"`。不要放宽 `/var/lib/noctalia-greeter` 的所有权或用户 HOME 权限；运行时不执行 sudo/pkexec，缺少专用目录时不接管 Greeter。新机器需显式完成该目录和管理员配置的部署，普通用户安装器不提权代办。
+
+桥接随所属桌面生命周期运行，不新增永久监听服务。锁屏期间延迟，解锁后自动重试；按字节去重，预览同路径更新也会跟随。共享登录管理器只支持顺序登录；不同时启动两套桌面。Noctalia 原生配色／字体同步仍遵循各 profile 的 GUI 选择，不以开启第二个桌面壁纸渲染器来同步背景。
+
+本机系统部署／回退及测试证据见 `~/.local/state/noctalia-greeter-migration/README.md`。Niri 当前会话仅以绑定 Shell 生命周期的临时 `nyxuri-wallpaper-live.service` 接替旧桥接，注销后消失；后续登录由原 runtime 正常启动已更新脚本。
 
 ## 登录前 GPU 选择
 
