@@ -2,10 +2,11 @@
 """Personal shortcuts implemented with Niri IPC, never Hyprland scripts."""
 import json
 import os
-import shutil
+from pathlib import Path
 import socket
 import subprocess
 import sys
+import time
 
 
 def query(name):
@@ -168,10 +169,21 @@ def main(command, *args):
         command = ["attach-session", "-t", target[0]] if target else ["new-session"]
         os.execvp("kitty", ["kitty", "--app-id", "nyxuri-tmux", "tmux", *command])
     elif command == "files":
-        for app in ["dolphin", "nautilus", "nemo", "thunar"]:
-            if shutil.which(app):
-                os.execvp(app, [app])
-        raise RuntimeError("No file manager is available")
+        existing = {window["id"] for window in query("windows")}
+        process = subprocess.Popen([str(Path.home() / ".local/bin/strata"), str(Path.home())], start_new_session=True)
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            # Strata forwards to its running instance, so the launcher PID cannot identify the window.
+            window = next((window for window in query("windows")
+                           if window["id"] not in existing and window.get("app_id") == "io.github.lgse.Strata"), None)
+            if window is not None:
+                action("move-window-to-tiling", "--id", window["id"])
+                process.poll()
+                return
+            if process.poll() not in (None, 0):
+                raise RuntimeError("Strata failed to launch")
+            time.sleep(0.1)
+        raise RuntimeError("New Strata window not found in 15 seconds")
     else:
         raise ValueError(f"Unknown personal action: {command}")
 

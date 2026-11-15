@@ -226,7 +226,7 @@ journalctl --user -b -u skwd-walld.service
 - Super+Ctrl+1–9：移动整列到工作区；Page Up/Down 组合与 Alt+Tab 沿用 iNiR；媒体键交给 Noctalia。
 - Mod+Tab：Nyxuri Orbit；Mod+S：控制中心首页；Mod+A：音频设置；Mod+B：蓝牙；Mod+D：网络／Wi-Fi。Orbit 中直接输入或按 Tab 进入多引擎／AI 搜索。
 - Super+X：留给应用；Super+Alt+Delete / Ctrl+Alt+Delete：电源菜单；Mod+BackSpace：锁屏；Mod+I：设置。
-- Mod+Ctrl+W：skwd-wall 前端；Ctrl+Alt+T：Nyxuri 壁纸选择器；Mod+F：Firefox；Mod+E：文件管理器；Mod+W：居中浮动；Alt+W：浮动/平铺切换。
+- Mod+Ctrl+W：skwd-wall 前端；Ctrl+Alt+T：Nyxuri 壁纸选择器；Mod+F：Firefox；Mod+E：Strata 新窗口平铺，其他应用调用的文件定位、打开／保存窗口浮动；Mod+W：居中浮动；Alt+W：浮动/平铺切换。
 - Ctrl+1 / Ctrl+Alt+左键：区域截图；Super+Shift+X：[框选识别文字](../llms-wiki/dual-session.md#屏幕文字识别)；Super+Shift+A：截图标注。
 - Ctrl+2：[Niri 框选截图](../llms-wiki/dual-session.md#原生框选截图与编辑)，Ctrl+C 直接复制，Space／Enter 进入 Swappy，Esc 取消；Ctrl+1 保留 Noctalia 流程。
 - Ctrl+3：[全屏截图](../llms-wiki/dual-session.md#全屏截图)，直接截取当前显示器，复制到剪贴板并保存，不用 Print 键或框选。
