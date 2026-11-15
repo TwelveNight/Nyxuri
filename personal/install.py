@@ -79,6 +79,7 @@ def prepare_sources(destination: Path) -> None:
     content = re.sub(r'GTK_IM_MODULE "[^"]*"', 'GTK_IM_MODULE null', content)
     content = content.replace('environment {', 'environment {\n    QT_IM_MODULE null\n    SDL_IM_MODULE null')
     content = re.sub(r'QT_QPA_PLATFORMTHEME "[^"]*"', 'QT_QPA_PLATFORMTHEME "kde"', content)
+    content = content.replace('environment {', 'environment {\n    GTK_USE_PORTAL "1"\n    PLASMA_INTEGRATION_USE_PORTAL "1"')
     if "KITTY_CONFIG_DIRECTORY" not in content:
         content = content.replace('environment {', 'environment {\n    KITTY_CONFIG_DIRECTORY "/home/user/.config/kitty-nyxuri"')
     # The ordered shell unit owns startup; don't spawn a second shell or IME.

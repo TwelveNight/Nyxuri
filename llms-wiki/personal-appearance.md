@@ -92,6 +92,14 @@ light 命名模板保持 index 11，dark 使用 index 51，排在 KDE 导出模�
 **Noctalia**（`mode = "theme"`、`theme = "noctalia"`）；之后壁纸色板及明暗
 切换都会重写同一主题，Strata 原生监听并更新主窗口和文件选择器。
 Strata 不读取系统 GTK 配色，不修改其 GTK 基底、界面布局或其他偏好。
+
+个人 compositor 环境与 systemd 启动的 `personal/runtime.py` 在各自进程树设置
+`GTK_USE_PORTAL=1`、`PLASMA_INTEGRATION_USE_PORTAL=1`，统一让 GTK 原生文件选择器
+和系统 KDE/Qt 文件对话框使用 Portal。保留 `QT_QPA_PLATFORMTHEME=kde`，继续读取
+Noctalia 的 KDE 调色板；不将这些开关写入共享 systemd/D-Bus 环境。
+Niri 的 `niri-portals.conf` 与 Umbriel 的 `umbriel-portals.conf` 各自选择 Strata。
+LocalSend 无需单独启动项覆盖。微信自带 Qt 未加载系统 KDE 插件，仍保留其
+`QT_QPA_PLATFORMTHEME=xdgdesktopportal` 启动项设置，并继续使用 XCB 与 Fcitx。
 Nyxuri 与 Umbriel 的活动 Noctalia 会话共同负责这个共享应用的主题文件，
 没有额外 hook 或监听进程。
 

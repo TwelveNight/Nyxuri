@@ -198,6 +198,8 @@ class PersonalIsolationTests(unittest.TestCase):
                 self.assertEqual(environment["XMODIFIERS"], "@im=fcitx")
                 self.assertEqual(environment["QT_QPA_PLATFORM"], "wayland;xcb")
                 self.assertEqual(environment["QT_QPA_PLATFORMTHEME"], "kde")
+                self.assertEqual(environment["GTK_USE_PORTAL"], "1")
+                self.assertEqual(environment["PLASMA_INTEGRATION_USE_PORTAL"], "1")
                 for name in ("GTK_IM_MODULE", "QT_IM_MODULE", "SDL_IM_MODULE"):
                     self.assertNotIn(name, environment)
             run.assert_called_once_with([sys.executable, str(install.ROOT / "personal/desktop-session.py"), "start", "niri", "--no-ii-theme"], check=True)

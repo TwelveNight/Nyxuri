@@ -49,6 +49,8 @@ def main():
     # default palette instead of the wallpaper colors already in kdeglobals.
     os.environ["QT_QPA_PLATFORM"] = "wayland;xcb"
     os.environ["QT_QPA_PLATFORMTHEME"] = "kde"
+    os.environ["GTK_USE_PORTAL"] = "1"
+    os.environ["PLASMA_INTEGRATION_USE_PORTAL"] = "1"
     # This systemd-started parent does not receive changes published by the
     # handoff subprocess. Match iNiR before launching it and Noctalia: native
     # Wayland uses text-input; XWayland launchers detect Fcitx via XMODIFIERS.
