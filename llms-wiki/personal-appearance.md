@@ -85,6 +85,16 @@ light 命名模板保持 index 11，dark 使用 index 51，排在 KDE 导出模�
 从旧全局 CSS 迁移后，已缓存它的应用需完整退出再打开一次；此后验证需覆盖
 深浅双向、同模式重渲染与新进程启动，不能只看配置值。
 
+## Strata
+
+`nyxuri_strata` 用户模板将当前 Noctalia 的语义配色直接渲染到
+`~/.config/strata/themes/noctalia.toml`。只需在 Strata 的外观设置选择一次
+**Noctalia**（`mode = "theme"`、`theme = "noctalia"`）；之后壁纸色板及明暗
+切换都会重写同一主题，Strata 原生监听并更新主窗口和文件选择器。
+Strata 不读取系统 GTK 配色，不修改其 GTK 基底、界面布局或其他偏好。
+Nyxuri 与 Umbriel 的活动 Noctalia 会话共同负责这个共享应用的主题文件，
+没有额外 hook 或监听进程。
+
 ## 验证
 
 `tests/test_personal_appearance.py` 验证私有路径、HOME 渲染、include 优先级、

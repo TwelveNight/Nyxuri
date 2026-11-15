@@ -41,6 +41,7 @@ def prepare_sources(destination: Path) -> None:
     manifest.write_text(manifest.read_text().replace('preserve = [', 'preserve = ["appearance-colors.kdl", ', 1))
     shutil.copytree(ROOT / "plugins/theme", destination / "noctalia/templates", ignore=shutil.ignore_patterns("manifest.toml", "hooks"))
     shutil.copy2(ROOT / "personal/templates/kitty-nyxuri.conf", destination / "noctalia/templates/kitty-nyxuri.conf")
+    shutil.copy2(ROOT / "personal/templates/strata.toml", destination / "noctalia/templates/strata.toml")
     shutil.copy2(ROOT / "personal/noctalia-keybinds.toml", destination / "noctalia/zz-personal-keybinds.toml")
     shutil.copy2(ROOT / "personal/keybind-cheatsheet.toml", destination / "noctalia/zz-personal-cheatsheet.toml")
     shutil.copy2(ROOT / "personal/noctalia-bongocat.toml", destination / "noctalia/zz-personal-bongocat.toml")
