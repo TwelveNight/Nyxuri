@@ -178,6 +178,7 @@ def main(command, *args):
                            if window["id"] not in existing and window.get("app_id") == "io.github.lgse.Strata"), None)
             if window is not None:
                 action("move-window-to-tiling", "--id", window["id"])
+                action("focus-window", "--id", window["id"])
                 process.poll()
                 return
             if process.poll() not in (None, 0):

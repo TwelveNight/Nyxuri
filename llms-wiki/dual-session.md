@@ -175,6 +175,7 @@ Ctrl+Shift+A 调用 `niri-scratch-toggle.sh kitty`，切换 `scratch` 会话的�
 避免把 scratchpad 的隐藏状态栏带进平铺终端。
 `personal/niri_actions.py` 部署为 scripts/niri-actions.py，提供当前个人键位的稳定 ID
 工作区操作、居中浮动、Hermes HUD 聚焦、tmux 和文件管理器，不依赖 INIR_* 环境。
+Super+E 启动 Strata 后按新浏览窗口的 ID 先平铺再聚焦；已有浏览窗口和应用文件选择器不作为目标。
 Super+Q 与 Alt+Q 通过个人 niri-actions 的 close 动作捕获窗口 ID；Folia 主窗口调用同进程
 托盘的隐藏菜单，托盘缺失、菜单不可用或进程不匹配时保留播放器，不退回关闭。
 已隐藏时不重复切回显示；其他应用按捕获 ID 原生关闭。两键行为一致，均只对 Folia 主窗口作特殊处理。
