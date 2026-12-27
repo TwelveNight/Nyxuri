@@ -262,7 +262,7 @@ Super+V 开关 Noctalia 原生的个人共享历史面板，再按一次关闭�
 浏览器 HTML 按 iNiR 的规则转成纯文字。图片预览只放入私有运行目录，关闭面板时清理。
 
 `nyxuri-clipboard.service` 在私有 shell 完成显示连接交接后启动，记录文字和图片，
-并用 wl-clip-persist 保留应用关闭后的当前内容。退出私有 Niri 时自动停止，
+并用 wl-clip-persist 保留应用关闭后的普通剪贴板；中键粘贴用的选区由原应用持有。退出私有 Niri 时自动停止，
 只清理自己启动的进程，不停止 iNiR／ii 的监听；不 enable 到公共用户 target。
 安装与更新会部署服务、脚本及个人插件，依赖 cliphist、wl-clipboard 和 wl-clip-persist，
 缺失时安装预检会列出，不在安装时启动监听。

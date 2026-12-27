@@ -161,7 +161,8 @@ def watch():
     commands = [
         ["wl-paste", "--no-newline", "--type", "text", "--watch", sys.executable, script, "store-text"],
         ["wl-paste", "--type", "image", "--watch", sys.executable, script, "store-image"],
-        ["wl-clip-persist", "--clipboard", "both"],
+        # Taking over PRIMARY immediately clears the selection in GTK entries.
+        ["wl-clip-persist", "--clipboard", "regular"],
     ]
     stopped = threading.Event()
     previous = {sig: signal.signal(sig, lambda *_: stopped.set())

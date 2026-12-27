@@ -26,7 +26,8 @@ default.target 或 graphical-session.target。Shell 完成显示交接后开始�
 服务停止时 KillMode=control-group 清理所有子进程；工作进程异常退出则服务重启。
 安装只写服务并 daemon-reload，不启动它；下一次登录自动启动。
 
-watch 启动两个 wl-paste --watch（text／image）以及 wl-clip-persist --clipboard both。
+watch 启动两个 wl-paste --watch（text／image）以及 wl-clip-persist --clipboard regular。
+PRIMARY 选区由原应用持有；持久化进程接管它会让 GTK 输入框立即失去选区。
 文字监听使用 --no-newline，store-text 仅过滤 iNiR 同款浏览器 HTML；普通文字、
 原始换行与图片字节不变。CLIPBOARD_STATE 为 nil、clear、sensitive 的事件跳过。
 每个子进程独立进程组，终止只针对这些组，不 killall 其他桌面的监听。

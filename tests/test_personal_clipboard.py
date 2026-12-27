@@ -141,7 +141,7 @@ class PersonalClipboardTests(unittest.TestCase):
             self.assertEqual([call.args[0] for call in spawn.call_args_list], [
                 ["wl-paste", "--no-newline", "--type", "text", "--watch", sys.executable, script, "store-text"],
                 ["wl-paste", "--type", "image", "--watch", sys.executable, script, "store-image"],
-                ["wl-clip-persist", "--clipboard", "both"]])
+                ["wl-clip-persist", "--clipboard", "regular"]])
             for call in spawn.call_args_list:
                 self.assertTrue(call.kwargs["start_new_session"])
             self.assertEqual(kill.call_args_list, [((pid, signal.SIGTERM),) for pid in (111, 112, 113)])
