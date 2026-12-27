@@ -39,6 +39,10 @@ desktop-profile maintain nyxuri -- nyxuri install --plan
 `plugins/niri`、`plugins/noctalia` 与 forms API，缺少契约时在 merge 前停止。
 只准备 niri、noctalia、kitty-nyxuri 三个插件，不启用上游自研 Shell。
 
+2026-12-27 从上游 `b5a9bc10` 选取 Niri 布局、护眼色温校验、scratchpad 参数解析、
+Orbit 和壁纸目录读取的更新。已安装的 layout.kdl 保持原样，可选 compact 或 expressive。
+保留个人 Niri 脚本目录、Noctalia 工具路径与旧 Orbit 入口兼容，未合并上游 Shell 切换逻辑。
+
 当前 profile 的本地更新使用 `nyxuri update --local`，或自动化使用
 `nyxuri update --local --yes`。它用新进程运行个人安装器，不 fetch、不 merge、
 不选择其他桌面的活动链接；使用前须独立审阅源码与部署清单。
