@@ -62,7 +62,9 @@ class Conditions:
         root = self.umbriel_config_root
         configs = {str(root / "umbriel/config.toml"),
                    str(root / "desktop-profiles/umbriel/umbriel/config.toml")}
-        if (os.readlink(p / "exe") != "/usr/bin/umbriel"
+        # Pacman replaces the executable while the logged-in compositor keeps its inode.
+        executable = os.readlink(p / "exe")
+        if (executable not in ("/usr/bin/umbriel", "/usr/bin/umbriel (deleted)")
                 or not (len(args) == 1 or (len(args) == 3 and args[1] == "-c" and args[2] in configs))):
             return False
         env = dict(item.split("=", 1) for item in

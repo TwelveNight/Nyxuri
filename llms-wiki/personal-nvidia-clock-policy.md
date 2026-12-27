@@ -23,6 +23,8 @@ Nyxuri、iNiR、Hyprland + II 和受管 Umbriel 共用一个系统服务，不�
 - 任意 GPU 的至少一个显示输出 connected、enabled，且 DPMS On，包括 AMD 内屏。
 - 指定普通用户正在运行 Nyxuri、iNiR、Hyprland + II 或受管原生 Umbriel；后者还须实际打开已核验 PCI/驱动的 NVIDIA render 设备。
 
+Pacman 升级 Umbriel 后，当前会话的 `/proc/PID/exe` 可显示为 `/usr/bin/umbriel (deleted)`。策略接受该完整路径，继续核验会话环境、启动参数和 NVIDIA 设备描述符。
+
 Umbriel 频率下限不要求 NVIDIA 作为主合成器。原生默认 GPU 发现模式和旧显式设备模式均可识别；仍拒绝 CLI、nested、软件渲染、部分残留选择器、错误 profile/user/config 和没有 NVIDIA 设备描述符的进程。不会为了锁频向 compositor 加入 `WLR_*` 或 PRIME 参数。
 
 Nyxuri 匹配 `niri --session --config ~/.config/nyxuri-desktop/niri/config.kdl`。
